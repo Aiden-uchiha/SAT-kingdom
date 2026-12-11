@@ -11,7 +11,7 @@
   let answersReady = null;
   function answers() { // answer key is only loaded in demo mode
     if (answersReady) return answersReady;
-    answersReady = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'data/day01.answers.js'; s.onload = () => res(window.MB_ANSWERS); s.onerror = () => rej(new Error('Missing data/day01.answers.js (run tools/build_content.py)')); document.head.appendChild(s); });
+    answersReady = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'day01.answers.js'; s.onload = () => res(window.MB_ANSWERS); s.onerror = () => rej(new Error('Missing data/day01.answers.js (run tools/build_content.py)')); document.head.appendChild(s); });
     return answersReady;
   }
   function num(t) { t = String(t).replace(/\s/g, ''); if (/^-?\d*\.?\d+$/.test(t)) return parseFloat(t); const m = t.match(/^(-?\d+)\/(\d+)$/); return m && +m[2] ? +m[1] / +m[2] : null; }
